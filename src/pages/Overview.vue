@@ -5,6 +5,7 @@ import { evaluate } from '../domain/analysis'
 import { scenarios } from '../domain/controls'
 import { useWorkspace } from '../store'
 import PlotPanel from '../components/PlotPanel.vue'
+import ShowBoard from '../components/ShowBoard.vue'
 
 const app = useWorkspace()
 const current = computed(() => app.state.runs[0]?.result ?? evaluate(app.state.items, scenarios[0].values))
@@ -26,5 +27,6 @@ const current = computed(() => app.state.runs[0]?.result ?? evaluate(app.state.i
         <RouterLink class="app-link" to="/handoff">查看{{ meta.modules[3] }}</RouterLink>
       </section>
     </div>
+    <ShowBoard />
   </main>
 </template>

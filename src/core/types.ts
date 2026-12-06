@@ -16,4 +16,23 @@ export type Parameters = Record<string, InputValue>
 export type Role = 'operator' | 'reviewer' | 'reader'
 export type Snapshot = { id: string; at: string; scenario: string; parameters: Parameters; inputs: string[]; result: Result }
 export type Handoff = { runId: string; at: string; note: string }
-export type State = { items: Item[]; runs: Snapshot[]; handoffs: Handoff[]; role: Role }
+
+export type Side = 'west' | 'east'
+export type Venue = 'old' | 'new'
+export type OpenMode = 'old' | 'trellis' | 'loop'
+export type ScreenStatus = 'dark' | 'lit'
+export type ReadinessStatus = 'ready' | 'installing' | 'fault'
+export type ShowScreen = { side: Side; venue: Venue | null; status: ScreenStatus }
+export type ShowRecord = { id: string; side: Side; venue: Venue; at: string; status: ReadinessStatus; label: string }
+export type Segment = { venue: Venue; side: Side; start: number; end: number }
+export type PlanStep = { label: string; ok: boolean; detail: string }
+export type Plan = { key: OpenMode; title: string; hint: string; steps: PlanStep[]; segments: Segment[]; audience: string; admitted: boolean; blockers: string[] }
+export type Opening = { id: string; mode: OpenMode; at: string; lit: string; audience: string }
+export type ShowState = { screens: Record<Side, ShowScreen>; records: ShowRecord[]; openings: Opening[]; cutoffAt: string | null }
+export type State = { items: Item[]; runs: Snapshot[]; handoffs: Handoff[]; role: Role; show: ShowState }
+
+export const OPENING_TITLE: Record<OpenMode, string> = {
+  old: '继续放旧场',
+  trellis: '准点揭幕花架',
+  loop: '新西屏装好再开放环线',
+}
